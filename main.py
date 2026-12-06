@@ -16,6 +16,11 @@ WORKFLOW: 1) Character sheet: front/side/back in Midjourney --cref. 2) Lock seed
 MILO, SCENE BY SCENE: 1) Milo walks alone through gentle rain, lantern unlit. 2) Lantern lights warm gold; rain turns to sparkles. 3) Milo shares the light with friends under one big umbrella.
 CARRY-OVER: end each scene on its last frame and feed it as the next scene's first frame. Never change the seed, ref image, voice ID, style line or music tempo."""
 
+# The house gate refuses any entry outside 1-1000 characters, so refuse
+# to write an over-long or empty formula rather than ship a dead entry.
+if not 1 <= len(FORMULA) <= 1000:
+    raise SystemExit("formula must be 1-1000 characters, got %d" % len(FORMULA))
+
 
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else "/output/entry.txt"
